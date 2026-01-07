@@ -1,4 +1,13 @@
-FROM node:18
+FROM node:18-alpine
+
 WORKDIR /app
-COPY . .
-CMD ["node", "server.js"]
+
+COPY package.json .
+RUN npm install
+
+COPY index.js .
+
+EXPOSE 8080
+
+CMD ["npm", "start"]
+
